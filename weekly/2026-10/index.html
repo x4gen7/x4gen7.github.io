@@ -52,9 +52,9 @@
   .wk{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px}
   .wk-top{display:flex;justify-content:space-between;align-items:baseline}
   .wk-top .pct{font-weight:800;color:var(--accent)}
-  .wk-range{font-size:12px;color:var(--dim);margin:2px 0 4px}
+  .wk-range .trend{font-weight:700;white-space:nowrap}
+  .wk-range{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--dim);margin:2px 0 4px}
   .wk-total{font-size:18px;font-weight:700;margin-top:6px}
-  .wk-meta{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--dim);margin-top:6px}
   .trend.up{color:var(--green)}.trend.down{color:var(--red)}.trend.flat{color:var(--dim)}
   .wk-foot{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);
     margin-top:8px;padding-top:8px;border-top:1px solid var(--border)}
@@ -70,16 +70,23 @@
   .wd-head b{font-weight:700}
   .wd-none{color:var(--dim);font-style:italic}
   .wd .catline{font-size:11px;padding:1px 0}
-  .kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 18px}
+  .kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:4px 24px}
   .kvrow{display:flex;justify-content:space-between;gap:10px;font-size:13px;
     padding:5px 0;border-bottom:1px solid var(--border)}
   .kvrow span{color:var(--dim)}.kvrow b{color:var(--text);font-weight:600;text-align:right}
+  .trendrow{grid-column:1/-1;align-items:center}
+  .trendrow ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 22px}
+  .trendrow li{text-align:right}
+  .trendrow small{display:block;font-size:11px;color:var(--dim)}
+  .kvrow .trend.up{color:var(--green)}.kvrow .trend.down{color:var(--red)}
+  .kvrow .prog{display:flex;align-items:center;gap:10px;flex:1;max-width:170px}
+  .kvrow .prog .track{flex:1;margin:0}
   .chart{display:flex;flex-direction:column;gap:6px}
-  .chrow{display:grid;grid-template-columns:200px 1fr 80px;align-items:center;gap:10px;font-size:13px}
+  .chrow{display:grid;grid-template-columns:200px 1fr 110px;align-items:center;gap:10px;font-size:13px}
   .chlabel{color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .chbar{background:var(--track);border-radius:5px;height:10px;overflow:hidden}
   .chbar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--green));border-radius:5px}
-  .chval{text-align:right;font-variant-numeric:tabular-nums}
+  .chval{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   p{margin:6px 0}
   .meta{color:var(--dim);font-size:12px;text-align:center;margin-top:30px}
   .hm-stats{margin-bottom:14px}
@@ -103,8 +110,8 @@
   .hm-legend span{margin:0 2px}.hm-legend .gap{width:14px}
   .badges{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
   .badges img{display:block;max-width:100%;height:auto}
-  .badges a:last-child{margin-left:auto}
-  @media(max-width:560px){.chrow{grid-template-columns:120px 1fr 64px}}
+  @media(min-width:580px){.badges a:last-child{margin-left:auto}}
+  @media(max-width:560px){.chrow{grid-template-columns:110px 1fr 100px}}
 </style>
 </head>
 <body>
@@ -115,161 +122,137 @@
   <span class="headline"></span>
 </nav>
 <div class="wrap">
-<section id="sec0"><h2>📅 Weekly Progress</h2><div class="wk-grid"><details class="wk"><summary>
-              <div class="wk-top"><b>Week-1</b><span class="pct">101%</span></div>
-              <div class="wk-range">2026-09-11 -&gt; 2026-09-17</div>
+<section id="sec0"><h2>Weekly Progress</h2><div class="wk-grid"><details class="wk"><summary>
+              <div class="wk-top"><b>Week 1</b><span class="pct">101%</span></div>
+              <div class="wk-range"><span>Sep 11 – 17, 2026</span></div>
               <span class="track"><span class="fill ok" style="width:100%"></span></span>
               <div class="wk-total">20h 10m / 20h 00m</div>
-              <div class="wk-meta">
-                <span class="trend flat">→ Starting point</span>
-                <span>Above target by 0h 10m</span>
-              </div>
-              <div class="wk-foot"><span>Top: General InfoSec</span><span>Off: 1</span></div><div class="wk-open">daily stats</div></summary><div class="wk-days"><div class="wd"><div class="wd-head"><span>Fri 09-11</span><span class="wd-none">off day</span></div></div><div class="wd">
-              <div class="wd-head"><span>Sat 09-12</span>
+              <div class="wk-foot"><span>Top: General InfoSec</span><span>Off: 1</span></div><div class="wk-open">daily stats</div></summary><div class="wk-days"><div class="wd"><div class="wd-head"><span>Fri, Sep 11</span><span class="wd-none">off day</span></div></div><div class="wd">
+              <div class="wd-head"><span>Sat, Sep 12</span>
               <b style="color:#6bbd7b">1h 40m</b></div>
               <div class="catline"><span>CTF</span><b>0h 43m</b></div><div class="catline"><span>TryHackMe</span><b>0h 35m</b></div><div class="catline"><span>General InfoSec</span><b>0h 22m</b></div>
             </div><div class="wd">
-              <div class="wd-head"><span>Sun 09-13</span>
+              <div class="wd-head"><span>Sun, Sep 13</span>
               <b style="color:#269054">3h 30m</b></div>
               <div class="catline"><span>General InfoSec</span><b>1h 42m</b></div><div class="catline"><span>HackTheBox</span><b>1h 03m</b></div><div class="catline"><span>CTF</span><b>0h 45m</b></div>
             </div><div class="wd">
-              <div class="wd-head"><span>Mon 09-14</span>
+              <div class="wd-head"><span>Mon, Sep 14</span>
               <b style="color:#1d7140">4h 00m</b></div>
               <div class="catline"><span>General InfoSec</span><b>1h 53m</b></div><div class="catline"><span>TryHackMe</span><b>1h 30m</b></div><div class="catline"><span>CTF</span><b>0h 37m</b></div>
             </div><div class="wd">
-              <div class="wd-head"><span>Tue 09-15</span>
+              <div class="wd-head"><span>Tue, Sep 15</span>
               <b style="color:#269054">3h 30m</b></div>
               <div class="catline"><span>HackTheBox</span><b>1h 15m</b></div><div class="catline"><span>General InfoSec</span><b>1h 00m</b></div><div class="catline"><span>CTF</span><b>0h 57m</b></div><div class="catline"><span>TryHackMe</span><b>0h 18m</b></div>
             </div><div class="wd">
-              <div class="wd-head"><span>Wed 09-16</span>
+              <div class="wd-head"><span>Wed, Sep 16</span>
               <b style="color:#269054">3h 30m</b></div>
               <div class="catline"><span>HackTheBox</span><b>1h 21m</b></div><div class="catline"><span>General InfoSec</span><b>1h 06m</b></div><div class="catline"><span>CTF</span><b>0h 59m</b></div><div class="catline"><span>TryHackMe</span><b>0h 04m</b></div>
             </div><div class="wd">
-              <div class="wd-head"><span>Thu 09-17</span>
+              <div class="wd-head"><span>Thu, Sep 17</span>
               <b style="color:#1d7140">4h 00m</b></div>
               <div class="catline"><span>General InfoSec</span><b>1h 38m</b></div><div class="catline"><span>HackTheBox</span><b>1h 34m</b></div><div class="catline"><span>CTF</span><b>0h 48m</b></div>
             </div></div></details><details class="wk"><summary>
-              <div class="wk-top"><b>Week-2</b><span class="pct">100%</span></div>
-              <div class="wk-range">2026-09-18 -&gt; 2026-09-24</div>
+              <div class="wk-top"><b>Week 2</b><span class="pct">100%</span></div>
+              <div class="wk-range"><span>Sep 18 – 24, 2026</span><span class="trend down" title="vs last week">↓ 0h 07m</span></div>
               <span class="track"><span class="fill ok" style="width:100%"></span></span>
               <div class="wk-total">20h 03m / 20h 00m</div>
-              <div class="wk-meta">
-                <span class="trend down">↓ Down 0h 07m from last week</span>
-                <span>Above target by 0h 03m</span>
-              </div>
-              <div class="wk-foot"><span>Top: CTF</span><span>Off: 0</span></div><div class="wk-open">daily stats</div></summary><div class="wk-days"><div class="wd"><div class="wd-head"><span>Fri 09-18</span><span class="wd-none">studied</span></div></div><div class="wd">
-              <div class="wd-head"><span>Sat 09-19</span>
+              <div class="wk-foot"><span>Top: CTF</span><span>Off: 0</span></div><div class="wk-open">daily stats</div></summary><div class="wk-days"><div class="wd"><div class="wd-head"><span>Fri, Sep 18</span><span class="wd-none">studied</span></div></div><div class="wd">
+              <div class="wd-head"><span>Sat, Sep 19</span>
               <b style="color:#95a073">1h 08m</b></div>
               <div class="catline"><span>General InfoSec</span><b>0h 32m</b></div><div class="catline"><span>CTF</span><b>0h 26m</b></div><div class="catline"><span>TryHackMe</span><b>0h 10m</b></div>
             </div><div class="wd">
-              <div class="wd-head"><span>Sun 09-20</span>
+              <div class="wd-head"><span>Sun, Sep 20</span>
               <b style="color:#165830">4h 25m</b></div>
               <div class="catline"><span>CTF</span><b>2h 17m</b></div><div class="catline"><span>General InfoSec</span><b>1h 26m</b></div><div class="catline"><span>HackTheBox</span><b>0h 42m</b></div>
             </div><div class="wd">
-              <div class="wd-head"><span>Mon 09-21</span>
+              <div class="wd-head"><span>Mon, Sep 21</span>
               <b style="color:#1d7140">4h 00m</b></div>
               <div class="catline"><span>General InfoSec</span><b>1h 54m</b></div><div class="catline"><span>HackTheBox</span><b>1h 30m</b></div><div class="catline"><span>CTF</span><b>0h 31m</b></div><div class="catline"><span>TryHackMe</span><b>0h 05m</b></div>
             </div><div class="wd">
-              <div class="wd-head"><span>Tue 09-22</span>
+              <div class="wd-head"><span>Tue, Sep 22</span>
               <b style="color:#269054">3h 30m</b></div>
               <div class="catline"><span>CTF</span><b>2h 34m</b></div><div class="catline"><span>General InfoSec</span><b>0h 56m</b></div>
             </div><div class="wd">
-              <div class="wd-head"><span>Wed 09-23</span>
+              <div class="wd-head"><span>Wed, Sep 23</span>
               <b style="color:#269054">3h 30m</b></div>
               <div class="catline"><span>CTF</span><b>2h 46m</b></div><div class="catline"><span>General InfoSec</span><b>0h 44m</b></div>
             </div><div class="wd">
-              <div class="wd-head"><span>Thu 09-24</span>
+              <div class="wd-head"><span>Thu, Sep 24</span>
               <b style="color:#269054">3h 30m</b></div>
               <div class="catline"><span>HackTheBox</span><b>2h 17m</b></div><div class="catline"><span>CTF</span><b>0h 43m</b></div><div class="catline"><span>General InfoSec</span><b>0h 30m</b></div>
             </div></div></details><details class="wk"><summary>
-              <div class="wk-top"><b>Week-3</b><span class="pct">100%</span></div>
-              <div class="wk-range">2026-09-25 -&gt; 2026-10-01</div>
+              <div class="wk-top"><b>Week 3</b><span class="pct">100%</span></div>
+              <div class="wk-range"><span>Sep 25 – Oct 1, 2026</span><span class="trend down" title="vs last week">↓ 0h 03m</span></div>
               <span class="track"><span class="fill ok" style="width:100%"></span></span>
               <div class="wk-total">20h 00m / 20h 00m</div>
-              <div class="wk-meta">
-                <span class="trend down">↓ Down 0h 03m from last week</span>
-                <span>Met target exactly</span>
-              </div>
               <div class="wk-foot"><span>Top: CTF</span><span>Off: 0</span></div><div class="wk-open">daily stats</div></summary><div class="wk-days"><div class="wd">
-              <div class="wd-head"><span>Fri 09-25</span>
+              <div class="wd-head"><span>Fri, Sep 25</span>
               <b style="color:#8ca774">1h 15m</b></div>
               <div class="catline"><span>HackTheBox</span><b>0h 53m</b></div><div class="catline"><span>CTF</span><b>0h 12m</b></div><div class="catline"><span>General InfoSec</span><b>0h 10m</b></div>
             </div><div class="wd">
-              <div class="wd-head"><span>Sat 09-26</span>
+              <div class="wd-head"><span>Sat, Sep 26</span>
               <b style="color:#1d7140">4h 00m</b></div>
               <div class="catline"><span>CTF</span><b>3h 46m</b></div><div class="catline"><span>General InfoSec</span><b>0h 14m</b></div>
             </div><div class="wd">
-              <div class="wd-head"><span>Sun 09-27</span>
+              <div class="wd-head"><span>Sun, Sep 27</span>
               <b style="color:#269054">3h 30m</b></div>
               <div class="catline"><span>CTF</span><b>1h 55m</b></div><div class="catline"><span>HackTheBox</span><b>0h 52m</b></div><div class="catline"><span>General InfoSec</span><b>0h 43m</b></div>
             </div><div class="wd">
-              <div class="wd-head"><span>Mon 09-28</span>
+              <div class="wd-head"><span>Mon, Sep 28</span>
               <b style="color:#269054">3h 30m</b></div>
               <div class="catline"><span>CTF</span><b>1h 56m</b></div><div class="catline"><span>HackTheBox</span><b>0h 57m</b></div><div class="catline"><span>General InfoSec</span><b>0h 37m</b></div>
             </div><div class="wd">
-              <div class="wd-head"><span>Tue 09-29</span>
+              <div class="wd-head"><span>Tue, Sep 29</span>
               <b style="color:#b48c6d">0h 45m</b></div>
               <div class="catline"><span>General InfoSec</span><b>0h 43m</b></div><div class="catline"><span>CTF</span><b>0h 02m</b></div>
             </div><div class="wd">
-              <div class="wd-head"><span>Wed 09-30</span>
+              <div class="wd-head"><span>Wed, Sep 30</span>
               <b style="color:#269054">3h 30m</b></div>
               <div class="catline"><span>CTF</span><b>2h 45m</b></div><div class="catline"><span>General InfoSec</span><b>0h 45m</b></div>
             </div><div class="wd">
-              <div class="wd-head"><span>Thu 10-01</span>
+              <div class="wd-head"><span>Thu, Oct 1</span>
               <b style="color:#269054">3h 30m</b></div>
               <div class="catline"><span>HackTheBox</span><b>2h 47m</b></div><div class="catline"><span>General InfoSec</span><b>0h 43m</b></div>
             </div></div></details><details class="wk"><summary>
-              <div class="wk-top"><b>Week-4</b><span class="pct">78%</span></div>
-              <div class="wk-range">2026-10-02 -&gt; 2026-10-08</div>
+              <div class="wk-top"><b>Week 4</b><span class="pct">78%</span></div>
+              <div class="wk-range"><span>Oct 2 – 8, 2026</span><span class="trend down" title="vs last week">↓ 4h 30m</span></div>
               <span class="track"><span class="fill" style="width:78%"></span></span>
               <div class="wk-total">15h 30m / 20h 00m</div>
-              <div class="wk-meta">
-                <span class="trend down">↓ Down 4h 30m from last week</span>
-                <span>Below target by 4h 30m</span>
-              </div>
-              <div class="wk-foot"><span>Top: CTF</span><span>Off: 1</span></div><div class="wk-open">daily stats</div></summary><div class="wk-days"><div class="wd"><div class="wd-head"><span>Fri 10-02</span><span class="wd-none">studied</span></div></div><div class="wd"><div class="wd-head"><span>Sat 10-03</span><span class="wd-none">off day</span></div></div><div class="wd">
-              <div class="wd-head"><span>Sun 10-04</span>
+              <div class="wk-foot"><span>Top: CTF</span><span>Off: 1</span></div><div class="wk-open">daily stats</div></summary><div class="wk-days"><div class="wd"><div class="wd-head"><span>Fri, Oct 2</span><span class="wd-none">studied</span></div></div><div class="wd"><div class="wd-head"><span>Sat, Oct 3</span><span class="wd-none">off day</span></div></div><div class="wd">
+              <div class="wd-head"><span>Sun, Oct 4</span>
               <b style="color:#1d7140">4h 00m</b></div>
               <div class="catline"><span>CTF</span><b>1h 45m</b></div><div class="catline"><span>HackTheBox</span><b>1h 30m</b></div><div class="catline"><span>General InfoSec</span><b>0h 45m</b></div>
             </div><div class="wd">
-              <div class="wd-head"><span>Mon 10-05</span>
+              <div class="wd-head"><span>Mon, Oct 5</span>
               <b style="color:#1d7140">4h 00m</b></div>
               <div class="catline"><span>CTF</span><b>1h 22m</b></div><div class="catline"><span>HackTheBox</span><b>1h 19m</b></div><div class="catline"><span>General InfoSec</span><b>1h 06m</b></div><div class="catline"><span>TryHackMe</span><b>0h 13m</b></div>
             </div><div class="wd">
-              <div class="wd-head"><span>Tue 10-06</span>
+              <div class="wd-head"><span>Tue, Oct 6</span>
               <b style="color:#1d7140">4h 00m</b></div>
               <div class="catline"><span>CTF</span><b>1h 54m</b></div><div class="catline"><span>General InfoSec</span><b>1h 46m</b></div><div class="catline"><span>TryHackMe</span><b>0h 20m</b></div>
             </div><div class="wd">
-              <div class="wd-head"><span>Wed 10-07</span>
+              <div class="wd-head"><span>Wed, Oct 7</span>
               <b style="color:#269054">3h 30m</b></div>
               <div class="catline"><span>TryHackMe</span><b>1h 38m</b></div><div class="catline"><span>CTF</span><b>1h 07m</b></div><div class="catline"><span>General InfoSec</span><b>0h 30m</b></div><div class="catline"><span>HackTheBox</span><b>0h 15m</b></div>
-            </div><div class="wd"><div class="wd-head"><span>Thu 10-08</span><span class="wd-none">studied</span></div></div></div></details></div></section>
-<section id="sec1"><h2>📈 Weekly Insights</h2><div class="kv">
-<div class="kvrow"><span>Span</span><b>2026-09-11 -&gt; 2026-10-08 (Friday -&gt; Thursday)</b></div>
-<div class="kvrow"><span>Best week</span><b>2026-09-11 -&gt; 2026-09-17 at 20h 10m</b></div>
-<div class="kvrow"><span>Weakest week</span><b>2026-10-02 -&gt; 2026-10-08 at 15h 30m</b></div>
-<div class="kvrow"><span>Average per week</span><b>18h 56m</b></div>
-<div class="kvrow"><span>Target hits</span><b>3 / 4 weeks</b></div>
-<div class="kvrow"><span>Current target-hit streak</span><b>0 week(s)</b></div>
-<div class="kvrow"><span>Best target-hit streak</span><b>3 week(s)</b></div>
-<div class="kvrow"><span>Trend line</span><b>Week-1 20h 10m  ↓ Week-2 20h 03m  ↓ Week-3 20h 00m  ↓ Week-4 15h 30m</b></div>
+            </div><div class="wd"><div class="wd-head"><span>Thu, Oct 8</span><span class="wd-none">studied</span></div></div></div></details></div></section>
+<section id="sec1"><div class="kv">
+<div class="kvrow trendrow"><span>Trend line</span><ol><li><small>Week 1</small><b class="trend flat">20h 10m</b></li><li><small>Week 2</small><b class="trend down">↓ 20h 03m</b></li><li><small>Week 3</small><b class="trend down">↓ 20h 00m</b></li><li><small>Week 4</small><b class="trend down">↓ 15h 30m</b></li></ol></div>
 </div>
-<h3>⏱ 4-Week Target Progress</h3>
+<h3>4-Week Target Progress</h3>
 <div class="kv">
-<div class="kvrow"><span>4-week target</span><b>80h 00m</b></div>
 <div class="kvrow"><span>Studied so far (4 / 4 weeks)</span><b>75h 43m</b></div>
-<div class="kvrow"><span>Progress</span><b>[###########-] 95%</b></div>
+<div class="kvrow"><span>Progress</span><b class="prog"><span class="track"><span class="fill" style="width:95%"></span></span>95%</b></div>
 <div class="kvrow"><span>Off days in 4-week span</span><b>2</b></div>
 <div class="kvrow"><span>Remaining to hit 4-week target</span><b>4h 17m</b></div>
 </div>
-<h3>🧠 4-Week Category Breakdown</h3>
+<h3>4-Week Category Breakdown</h3>
 <div class="kv">
 <div class="kvrow"><span>CTF</span><b>30h 50m</b></div>
 <div class="kvrow"><span>General InfoSec</span><b>21h 45m</b></div>
 <div class="kvrow"><span>HackTheBox</span><b>18h 15m</b></div>
 <div class="kvrow"><span>TryHackMe</span><b>4h 53m</b></div>
 </div></section>
-<p class="meta">Updated — 2026-11-22</p>
+<p class="meta">Updated Nov 22, 2026</p>
 </div>
 </body>
 </html>
