@@ -8,7 +8,7 @@
   :root{
     --bg:#0f1419;--panel:#161b22;--panel2:#1b222c;--border:#283341;
     --text:#dbe4ec;--dim:#8b97a3;--accent:#58c4f0;--green:#3ddc84;
-    --dark:#14532d;--red:#ef6461;--track:#0e1620;
+    --dark:#14532d;--red:#ef6461;--track:#1b222c;--bar:#2f8f4e;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);
@@ -26,7 +26,7 @@
   .wrap{max-width:1080px;margin:0 auto;padding:24px 20px 80px}
   section{margin:30px 0}
   h2{font-size:18px;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--border)}
-  h3{font-size:14px;color:var(--accent);margin:18px 0 10px;text-transform:uppercase;letter-spacing:.5px}
+  h3{font-size:14px;color:var(--text);margin:18px 0 10px}
   .targetbar{margin-bottom:12px}
   .chip{display:inline-block;font-size:12px;color:var(--dim);background:var(--panel);
     border:1px solid var(--border);border-radius:999px;padding:4px 12px}
@@ -39,8 +39,8 @@
   .cats{margin-top:10px}
   .catline{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);padding:2px 0}
   .catline b{color:var(--text);font-weight:600}
-  .track{display:block;height:6px;background:var(--track);border-radius:6px;overflow:hidden;margin:8px 0}
-  .track .fill{display:block;height:100%;background:var(--accent);border-radius:6px}
+  .track{display:block;height:6px;background:var(--track);border-radius:2px;overflow:hidden;margin:8px 0}
+  .track .fill{display:block;height:100%;background:var(--bar);border-radius:2px}
   .track .fill.ok{background:var(--green)}
   .sumrow{display:flex;gap:8px;flex-wrap:wrap}
   .sumcell{background:var(--panel);border:1px solid var(--border);border-radius:10px;
@@ -84,8 +84,8 @@
   .chart{display:flex;flex-direction:column;gap:6px}
   .chrow{display:grid;grid-template-columns:200px 1fr 110px;align-items:center;gap:10px;font-size:13px}
   .chlabel{color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .chbar{background:var(--track);border-radius:5px;height:10px;overflow:hidden}
-  .chbar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--green));border-radius:5px}
+  .chbar{background:var(--track);border-radius:2px;height:10px;overflow:hidden}
+  .chbar span{display:block;height:100%;background:var(--bar);border-radius:2px}
   .chval{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   p{margin:6px 0}
   .meta{color:var(--dim);font-size:12px;text-align:center;margin-top:30px}
